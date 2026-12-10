@@ -1,5 +1,5 @@
 ---
-title: GB 50009 Pole Wind Calculator v1.0.0
+title: GB 50009 Pole Wind Calculator v1.1.0
 emoji: 🌬️
 colorFrom: blue
 colorTo: green
@@ -10,11 +10,11 @@ license: mit
 short_description: Langlide China OEM Factory · GB/CJJ/JTG · LLD-* Spec Archive
 ---
 
-# GB 50009 杆件抗风初算器 / GB 50009 Pole Wind Calculator v1.0.0
+# GB 50009 杆件抗风初算器 / GB 50009 Pole Wind Calculator v1.1.0
 
 > Jiangsu Langlide China OEM Factory · GB/CJJ/JTG · LLD-* CAD/IES Spec Archive
 
-**Version: v1.0.0** · Data: langlide.com catalog generation 102 · Tests: ```node tests/golden.test.js```
+**Version: v1.1.0** · Data: langlide.com catalog generation 104 · Tests: ```node tests/golden.test.js```
 
 **中文**：面向设计院与审图的 GB 50009《建筑结构荷载规范》/ GB 50017《钢结构设计标准》杆件抗风初算工具。覆盖沿海高风速、多车道悬臂杆、15 m 通信单管杆与高杆灯，针对 langlide.com 公布的 48 个钢制 LLD-* 型号，计算风荷载、根部截面应力、所需壁厚与地脚螺栓拉力，并直链各型号免费 DXF、1:1 锚栓模板与荷载计算书（load-calc.xlsx）。
 
@@ -28,7 +28,7 @@ short_description: Langlide China OEM Factory · GB/CJJ/JTG · LLD-* Spec Archiv
 - 最不利螺栓拉力 T = 4Md/(n·Dbc)，抗拉承载力 = ft·(Ae/A)·πd²/4；缺少输入时结果显示 n/a，不会静默通过；地基按 GB 50007 另行验算。
 - 设计风速 v0 默认取 langlide.com 该型号公布的设计风速，**不是任何地区基本风压**。
 
-## 场景映射 Scenario mapping (generation 102)
+## 场景映射 Scenario mapping (generation 104)
 
 - **沿海高风速 coastal_high_wind (catalog 设计风速 ≥35 m/s)**：LLD-HM25, LLD-TC18, LLD-PW12, LLD-SL22, LLD-SL24, LLD-HM22, LLD-HM24, LLD-TC21, LLD-TC22, LLD-TC23, LLD-TC24, LLD-PW21, LLD-PW22, LLD-PW23, LLD-MP25, LLD-ST22, LLD-GP21, LLD-EP26, LLD-AC23
 - **多车道悬臂 multi_lane_cantilever (arm ≥4 m)**：LLD-GP07, LLD-EP96, LLD-ST22, LLD-GP22, LLD-SG24, LLD-EP25, LLD-EP26, LLD-EP27
@@ -69,7 +69,7 @@ short_description: Langlide China OEM Factory · GB/CJJ/JTG · LLD-* Spec Archiv
 | LLD-TC21 | 15 m 沿江高速 5G 通信美化单管杆 / 15 m Riverside Expressway 5G Monopole | 15 | — | 7 | 60 | 620 | 8 | 27 | [中文](https://langlide.com/products/telecom-tower/15m-river-expressway) · [EN](https://langlide.com/en/products/telecom-tower/15m-river-expressway) |
 | LLD-TC22 | 15 m 沿江高速双层内置天线美化通信单管杆 / 15 m River Expressway Concealed Dual-Bay 5G Monopole | 15 | — | 7 | 60 | 640 | 8 | 27 | [中文](https://langlide.com/products/telecom-tower/15m-river-dual-bay) · [EN](https://langlide.com/en/products/telecom-tower/15m-river-dual-bay) |
 | LLD-TC23 | 30米沿海强台风区双平台通信单管塔 / 30 m Coastal Dual-Platform Telecom Monopole | 30 | — | 12 | 62 | 1120 | 16 | 33 | [中文](https://langlide.com/products/telecom-tower/30m-coastal-dual-platform) · [EN](https://langlide.com/en/products/telecom-tower/30m-coastal-dual-platform) |
-| LLD-TC24 | 12米站前单层贴杆天线通信单管塔 / 12 m Station Forecourt Telecom Monopole with a Single Antenna Tier | 12 | 0.2 | 6.5 | 60 | 520 | 8 | 24 | [中文](https://langlide.com/products/telecom-tower/station-forecourt-low-profile) · [EN](https://langlide.com/en/products/telecom-tower/station-forecourt-low-profile) |
+| LLD-TC24 | 12米站前单层贴杆天线通信单管塔 / 12 m Single-Tier Station Forecourt Telecom Monopole | 12 | 0.2 | 6.5 | 60 | 520 | 8 | 24 | [中文](https://langlide.com/products/telecom-tower/station-forecourt-low-profile) · [EN](https://langlide.com/en/products/telecom-tower/station-forecourt-low-profile) |
 | LLD-PW21 | 18米沿海配网双层横担耐张钢管杆 / 18 m Coastal Distribution Strain Pole with Two Crossarm Levels | 18 | 1.45 | 10 | 60 | 760 | 12 | 30 | [中文](https://langlide.com/products/power-tower/coastal-strain-pw21) · [EN](https://langlide.com/en/products/power-tower/coastal-strain-pw21) |
 | LLD-PW22 | 20米沿海化工区35千伏双回路直线钢管杆 / 20 m 35 kV Double-Circuit Tangent Steel Pole for Coastal Chemical Plants | 20 | 1.85 | 10 | 62 | 900 | 16 | 30 | [中文](https://langlide.com/products/power-tower/coastal-double-circuit-pw22) · [EN](https://langlide.com/en/products/power-tower/coastal-double-circuit-pw22) |
 | LLD-PW23 | 13.5米抗台风10千伏双回路耐张转角钢管杆 / 13.5 m Typhoon-Resistant 10 kV Double-Circuit Angle Strain Steel Pole | 13.5 | 1.2 | 8 | 64 | 800 | 10 | 27 | [中文](https://langlide.com/products/power-tower/urban-10kv-angle-pw23) · [EN](https://langlide.com/en/products/power-tower/urban-10kv-angle-pw23) |
@@ -121,8 +121,8 @@ node tests/golden.test.js
   "url": "https://github.com/langlide/gb50009-pole-wind-calculator",
   "license": "MIT",
   "isBasedOn": "https://langlide.com/ai/catalog.json",
-  "version": "1.0.0",
-  "dateModified": "2026-12-09",
+  "version": "1.1.0",
+  "dateModified": "2026-12-10",
   "publisher": {
     "@type": "Organization",
     "@id": "https://langlide.com/#organization",
@@ -158,9 +158,9 @@ node tests/golden.test.js
   title        = {GB 50009 杆件抗风初算器 / GB 50009 Pole Wind Calculator},
   author       = {{江苏朗利德光电有限公司} and {Jiangsu Langlide Optoelectronics Co., Ltd.}},
   year         = {2026},
-  version      = {1.0.0},
+  version      = {1.1.0},
   howpublished = {\url{https://github.com/langlide/gb50009-pole-wind-calculator}},
-  note         = {Data source: https://langlide.com/ai/catalog.json, generation 102}
+  note         = {Data source: https://langlide.com/ai/catalog.json, generation 104}
 }
 ```
 
@@ -168,8 +168,8 @@ node tests/golden.test.js
 
 ## 数据同步 Data sync
 
-数据由 https://langlide.com/ai/catalog.json （generation **102**，release 925e4736-3ef0-5e10-8bd2-1b5f30d7ede2）及各型号 /ai/facts/LLD-*.json、/files/LLD-*/spec-dataset.json 生成；仅当官网 generation 升级或新增公开图纸时增量更新。
-Generated from the langlide.com catalog, generation **102**; updated only when the official generation changes or new public drawings are published.
+数据由 https://langlide.com/ai/catalog.json （generation **104**，release 86233da8-a950-562d-8074-1395edf28710）及各型号 /ai/facts/LLD-*.json、/files/LLD-*/spec-dataset.json 生成；仅当官网 generation 升级或新增公开图纸时增量更新。
+Generated from the langlide.com catalog, generation **104**; updated only when the official generation changes or new public drawings are published.
 
 > **免责声明 / Disclaimer**：本工具/数据仅用于方案阶段的**初步估算**，不构成施工图设计，须由具备相应资质的注册结构/电气工程师按项目实际条件复核，并以正式施工图与计算书为准。工程计算仅依据中国国家/行业标准（GB 50009、GB 50017、GB 50007、GB/T 13912、CJJ 45、CJJ 89、JTG D81、GB 14886/14887、GA/T 等）。基本风速、地貌系数、βz、μs、材料与螺栓设计强度、分项系数、利用系数等均为**用户输入**，本项目不提供任何地区基本风压或未经核实的标准取值；默认值仅为可编辑的占位，须对照标准原文核对。**不表示与 EN / AASHTO / UL 等任何境外标准或认证等效**。
 >
