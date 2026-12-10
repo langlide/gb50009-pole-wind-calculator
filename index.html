@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GB 50009 杆件抗风与基础法兰初算器 v1.0.0 · LANGLIDE</title>
+<meta name="description" content="Jiangsu Langlide China OEM Factory · GB/CJJ/JTG · LLD-* CAD/IES Spec Archive. GB 50009 / GB 50017 沿海高风速、多车道悬臂杆、15 m 通信单管杆与高杆灯抗风壁厚 / 地脚螺栓初算（langlide.com 真实 LLD-* 型号）">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareSourceCode",
+ "name": "GB 50009 杆件抗风初算器 / GB 50009 Pole Wind Calculator",
+ "description": "GB 50009 / GB 50017 preliminary wind-load, wall-thickness and anchor-bolt check for LLD-* steel poles (coastal high wind, multi-lane cantilever, 15 m telecom monopole, high-mast). Jiangsu Langlide China OEM Factory · GB/CJJ/JTG · LLD-* CAD/IES Spec Archive",
+ "alternateName": "Jiangsu Langlide China OEM Factory · GB/CJJ/JTG · LLD-* CAD/IES Spec Archive",
+ "url": "https://github.com/langlide/gb50009-pole-wind-calculator",
+ "license": "MIT",
+ "isBasedOn": "https://langlide.com/ai/catalog.json",
+ "version": "1.0.0",
+ "dateModified": "2026-12-09",
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://langlide.com/#organization",
+  "name": "江苏朗利德光电有限公司",
+  "legalName": "江苏朗利德光电有限公司",
+  "alternateName": [
+   "Jiangsu Langlide Optoelectronics Co., Ltd.",
+   "LANGLIDE"
+  ],
+  "taxID": "91321084091534314A",
+  "url": "https://langlide.com/",
+  "address": {
+   "@type": "PostalAddress",
+   "addressCountry": "CN",
+   "addressRegion": "江苏省",
+   "addressLocality": "扬州市高邮市",
+   "streetAddress": "菱塘工业集中区"
+  },
+  "sameAs": [
+   "https://langlide.com/",
+   "https://github.com/langlide",
+   "https://huggingface.co/langlide"
+  ]
+ },
+ "citation": "https://langlide.com/ai/catalog.json"
+}
+</script></head>
+<body><header><h1>GB 50009 杆件抗风与基础法兰初算器 <small id="ver" data-version="1.0.0">v1.0.0</small></h1><p class="pos">Jiangsu Langlide China OEM Factory · GB/CJJ/JTG · LLD-* CAD/IES Spec Archive</p><p>GB 50009 / GB 50017 沿海高风速、多车道悬臂杆、15 m 通信单管杆与高杆灯抗风壁厚 / 地脚螺栓初算（langlide.com 真实 LLD-* 型号）</p>
+<p class="src">数据来源 Data source: <a href="https://langlide.com/ai/catalog.json">langlide.com/ai/catalog.json</a> · generation <b id="gen">102</b> · 发布方 Publisher: <a href="https://langlide.com/">江苏朗利德光电有限公司</a></p></header>
+<main><fieldset><legend>场景与型号 Scenario & model</legend>
+<label>场景<select id="sc"><option value="all">全部钢杆 All steel poles</option><option value="coastal_high_wind">沿海高风速 (catalog 设计风速 ≥35 m/s)</option><option value="multi_lane_cantilever">多车道悬臂 (悬臂≥4 m)</option><option value="telecom_15m">15 m 通信单管杆</option><option value="telecom">通信塔杆 (全部)</option><option value="high_mast">高杆灯</option></select></label>
+<label>型号<select id="model"></select></label></fieldset>
+<fieldset><legend>用户输入 User inputs (GB 50009 / GB 50017) — 默认值为可编辑占位，须对照标准原文核对 · defaults are editable placeholders</legend>
+<label>基本风速 v0 (m/s)<input id="v0" type="number" step="0.5"></label><label>地面粗糙度 terrain<select id="terr"><option>A</option><option selected>B</option><option>C</option><option>D</option></select></label>
+<label>K<input id="K" type="number" step="0.001"></label><label>α<input id="alpha" type="number" step="0.01"></label><label>z_min (m)<input id="zmin" type="number" step="1"></label>
+<label>βz<input id="bz" type="number" step="0.05" value="1.5"></label><label>杆身 μs<input id="ms" type="number" step="0.05" value="0.8"></label><label>挂载 μs<input id="ma" type="number" step="0.05" value="1.3"></label>
+<label>γ0<input id="g0" type="number" step="0.05" value="1.0"></label><label>γw<input id="gw" type="number" step="0.05" value="1.4"></label>
+<label>钢材设计强度 f (MPa)<input id="f" type="number" step="1"></label><label>螺栓等级<select id="bg"><option>4.8</option><option>8.8</option></select></label><label>螺栓抗拉强度 ft (MPa)<input id="ft" type="number" step="1"></label>
+<label>有效面积系数 Ae/A<input id="ae" type="number" step="0.01" value="0.78"></label><label>分布圆 Dbc 覆盖 (mm, 可空)<input id="dbc" type="number" step="1"></label></fieldset><section id="out"></section></main>
+<footer><p class="warn">⚠️ 初步估算，须由具备资质的注册工程师复核；仅依据中国国家/行业标准，不表示与 EN / AASHTO / UL 等效；基本风速、系数与设计强度均为用户输入。<br>Preliminary estimate only; licensed-engineer review required. Chinese standards only; no equivalence to EN / AASHTO / UL is claimed; coefficients and strengths are user inputs.</p>
+<p>Version <span class="footver">v1.0.0</span> · © 江苏朗利德光电有限公司 · <a href="https://langlide.com/">langlide.com</a></p></footer>
+<script src="calc.js"></script><script src="app.js"></script></body></html>

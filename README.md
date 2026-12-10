@@ -1,0 +1,176 @@
+---
+title: GB 50009 Pole Wind Calculator v1.0.0
+emoji: 🌬️
+colorFrom: blue
+colorTo: green
+sdk: static
+app_file: index.html
+pinned: false
+license: mit
+short_description: Langlide China OEM Factory · GB/CJJ/JTG · LLD-* Spec Archive
+---
+
+# GB 50009 杆件抗风初算器 / GB 50009 Pole Wind Calculator v1.0.0
+
+> Jiangsu Langlide China OEM Factory · GB/CJJ/JTG · LLD-* CAD/IES Spec Archive
+
+**Version: v1.0.0** · Data: langlide.com catalog generation 102 · Tests: ```node tests/golden.test.js```
+
+**中文**：面向设计院与审图的 GB 50009《建筑结构荷载规范》/ GB 50017《钢结构设计标准》杆件抗风初算工具。覆盖沿海高风速、多车道悬臂杆、15 m 通信单管杆与高杆灯，针对 langlide.com 公布的 48 个钢制 LLD-* 型号，计算风荷载、根部截面应力、所需壁厚与地脚螺栓拉力，并直链各型号免费 DXF、1:1 锚栓模板与荷载计算书（load-calc.xlsx）。
+
+**English**: A static (HTML/JS) preliminary wind-load calculator per GB 50009 / GB 50017 for 48 real steel LLD-* poles published by the factory: base shear/moment, base-section stress, required wall thickness and anchor-bolt tension, with deep links to each model's free DXF, 1:1 anchor-bolt template and load-calc sheet.
+
+## 计算方法 Method
+
+- w0 = v0²/1600（GB 50009-2012 附录 E）；wk = βz·μs·μz·w0；μz = K·(max(z, zmin)/10)^α，**K、α、zmin 为用户输入**（地貌预设仅为可编辑默认值，请对照 GB 50009-2012 §8.2.1）；
+- 杆身分 20 段积分（锥形圆管），挂载按 langlide.com 公布的 wind_area 作用于杆顶；Md = γ0·γw·Mk；
+- 根部截面 W = π(D⁴−d⁴)/(32D)，钢材设计强度 f 与螺栓抗拉强度 ft **为用户输入**（默认值为可编辑占位，请对照 GB 50017-2017）；
+- 最不利螺栓拉力 T = 4Md/(n·Dbc)，抗拉承载力 = ft·(Ae/A)·πd²/4；缺少输入时结果显示 n/a，不会静默通过；地基按 GB 50007 另行验算。
+- 设计风速 v0 默认取 langlide.com 该型号公布的设计风速，**不是任何地区基本风压**。
+
+## 场景映射 Scenario mapping (generation 102)
+
+- **沿海高风速 coastal_high_wind (catalog 设计风速 ≥35 m/s)**：LLD-HM25, LLD-TC18, LLD-PW12, LLD-SL22, LLD-SL24, LLD-HM22, LLD-HM24, LLD-TC21, LLD-TC22, LLD-TC23, LLD-TC24, LLD-PW21, LLD-PW22, LLD-PW23, LLD-MP25, LLD-ST22, LLD-GP21, LLD-EP26, LLD-AC23
+- **多车道悬臂 multi_lane_cantilever (arm ≥4 m)**：LLD-GP07, LLD-EP96, LLD-ST22, LLD-GP22, LLD-SG24, LLD-EP25, LLD-EP26, LLD-EP27
+- **15 m 通信单管杆 telecom_15m**：LLD-TC21, LLD-TC22
+- **高杆灯 high_mast**：LLD-HM25, LLD-HM22, LLD-HM24, LLD-HM26
+
+## 型号清单 Models
+
+| 型号 Model | 名称 Name | H m | 悬臂 m | 壁厚 mm | 风速 m/s | 法兰 mm | 螺栓数 | 螺栓 M | 产品页 Page |
+|---|---|---|---|---|---|---|---|---|---|
+| LLD-SL08 | AI 智慧路灯 / Smart street light | 8 | 1.5 | 4 | 30 | 360 | 4 | 24 | [中文](https://langlide.com/products/ai-smart-street-lights) · [EN](https://langlide.com/en/products/ai-smart-street-lights) |
+| LLD-HM25 | 高杆灯 / High mast lighting | 25 | — | 10 | 35 | 880 | 12 | 30 | [中文](https://langlide.com/products/high-mast-lights) · [EN](https://langlide.com/en/products/high-mast-lights) |
+| LLD-SP08 | 分体式 AI 太阳能路灯 / Split solar street light | 8 | 1.5 | 4 | 30 | 320 | 4 | 20 | [中文](https://langlide.com/products/split-ai-solar-street-lights) · [EN](https://langlide.com/en/products/split-ai-solar-street-lights) |
+| LLD-IN06 | 一体化 AI 太阳能路灯 / All-in-one solar street light | 6 | 0.8 | 3.5 | 28 | 280 | 4 | 18 | [中文](https://langlide.com/products/all-in-one-ai-solar-street-lights) · [EN](https://langlide.com/en/products/all-in-one-ai-solar-street-lights) |
+| LLD-CY04 | 庭院灯 / Courtyard light | 4 | — | 3.5 | 28 | 230 | 4 | 16 | [中文](https://langlide.com/products/courtyard-lights) · [EN](https://langlide.com/en/products/courtyard-lights) |
+| LLD-TC18 | 通信塔杆 / Telecom pole | 18 | — | 8 | 60 | 750 | 12 | 27 | [中文](https://langlide.com/products/telecom-towers-poles) · [EN](https://langlide.com/en/products/telecom-towers-poles) |
+| LLD-PW12 | 电力塔杆 / Power pole | 12 | — | 7 | 60 | 550 | 8 | 24 | [中文](https://langlide.com/products/power-towers-poles) · [EN](https://langlide.com/en/products/power-towers-poles) |
+| LLD-SV06 | 监控杆 / Surveillance pole | 6 | 2 | 4.5 | 30 | 300 | 4 | 20 | [中文](https://langlide.com/products/surveillance-poles) · [EN](https://langlide.com/en/products/surveillance-poles) |
+| LLD-ST06 | 交通标志杆 / Sign support pole | 6 | 3 | 6 | 30 | 390 | 4 | 24 | [中文](https://langlide.com/products/traffic-sign-poles) · [EN](https://langlide.com/en/products/traffic-sign-poles) |
+| LLD-GP07 | 交通信号杆 / Signal support pole | 7 | 5 | 6 | 30 | 450 | 4 | 27 | [中文](https://langlide.com/products/traffic-signal-poles) · [EN](https://langlide.com/en/products/traffic-signal-poles) |
+| LLD-EP96 | 交通电警杆 / Traffic enforcement pole | 9 | 6 | 8 | 32 | 500 | 4 | 30 | [中文](https://langlide.com/products/traffic-enforcement-poles) · [EN](https://langlide.com/en/products/traffic-enforcement-poles) |
+| LLD-SL21 | 园区分隔带双臂智慧路灯 / Twin-Arm Smart Light for Campus Medians | 9 | 1.2 | 5 | 32 | 400 | 6 | 24 | [中文](https://langlide.com/products/smart-light/sl21-campus-double-arm) · [EN](https://langlide.com/en/products/smart-light/sl21-campus-double-arm) |
+| LLD-SL22 | 斜切刀锋双臂智慧园区路灯（9 m，双侧各 100 W） / Chamfered Blade Twin-Arm Campus Smart Pole, 9 m, 100 W per Side | 9 | 1.8 | 5 | 38 | 400 | 8 | 24 | [中文](https://langlide.com/products/smart-light/sl22-chamfer-blade-campus) · [EN](https://langlide.com/en/products/smart-light/sl22-chamfer-blade-campus) |
+| LLD-SL23 | 12 m 多腔滑槽方柱智慧综合杆（150 W 快速路照明） / 12 m Multi-Channel Slotted Smart Pole for Expressway Lighting, 150 W | 12 | 1.6 | 6 | 32 | 520 | 8 | 24 | [中文](https://langlide.com/products/smart-light/sl23-expressway-slotted-column) · [EN](https://langlide.com/en/products/smart-light/sl23-expressway-slotted-column) |
+| LLD-SL24 | 9米100瓦飞檐双臂智慧园区路灯 / 9 m 100 W Upturned-Eave Twin-Arm Smart Campus Light | 9 | 2.1 | 5 | 36 | 400 | 6 | 24 | [中文](https://langlide.com/products/smart-light/upturned-eave-campus-median) · [EN](https://langlide.com/en/products/smart-light/upturned-eave-campus-median) |
+| LLD-HM22 | 20米600瓦服务区升降式高杆灯 / 20 m 600 W Lowering High Mast for Service Areas | 20 | — | 8 | 35 | 700 | 8 | 30 | [中文](https://langlide.com/products/high-mast/service-yard-20m-600w) · [EN](https://langlide.com/en/products/high-mast/service-yard-20m-600w) |
+| LLD-HM24 | 35米1600瓦枢纽互通升降式高杆灯 / 35 m 1600 W Lowering-Ring Interchange Lighting Mast | 35 | — | 12 | 40 | 1020 | 12 | 36 | [中文](https://langlide.com/products/high-mast/interchange-35m-1600w) · [EN](https://langlide.com/en/products/high-mast/interchange-35m-1600w) |
+| LLD-HM26 | LANGLIDE 15米450瓦广场升降式高杆灯 / LANGLIDE 15 m 450 W Lowering High-Mast Plaza Light | 15 | — | 7 | 32 | 620 | 8 | 24 | [中文](https://langlide.com/products/high-mast/plaza-15m-450w) · [EN](https://langlide.com/en/products/high-mast/plaza-15m-450w) |
+| LLD-SS23 | 高寒双向干道 10 m 分体式 AI 太阳能路灯 / Cold-Climate 10 m Split Solar Street Light for Two-Way Arterials | 10 | 1.8 | 4.5 | 32 | 380 | 6 | 24 | [中文](https://langlide.com/products/split-solar/ss23-cold-climate-arterial) · [EN](https://langlide.com/en/products/split-solar/ss23-cold-climate-arterial) |
+| LLD-SS24 | 乡镇主路长阴雨型 7 m 分体式 AI 太阳能路灯 / 7 m Split Solar Street Light with AI-Based Adaptive Control for Township Main Roads During Prolonged Rain | 7 | 1.2 | 4 | 32 | 300 | 4 | 20 | [中文](https://langlide.com/products/split-solar/ss24-township-road) · [EN](https://langlide.com/en/products/split-solar/ss24-township-road) |
+| LLD-SS25 | LANGLIDE 梅雨季储能增强型8米分体式太阳能路灯 / LANGLIDE 8 m Split Solar Street Light with Extended Monsoon Reserve | 8 | 1 | 4 | 34 | 360 | 4 | 20 | [中文](https://langlide.com/products/split-solar/ss25-monsoon-reserve) · [EN](https://langlide.com/en/products/split-solar/ss25-monsoon-reserve) |
+| LLD-IS24 | 8 m 倒角款一体化太阳能路灯（60 W / 150 Wp / 640 Wh） / 8 m Chamfered All-in-One Solar Street Light (60 W / 150 Wp / 640 Wh) | 8 | 0.45 | 3.5 | 32 | 320 | 4 | 20 | [中文](https://langlide.com/products/integrated-solar/is24-dj-8m-type-iii-m) · [EN](https://langlide.com/en/products/integrated-solar/is24-dj-8m-type-iii-m) |
+| LLD-IS25 | 6 m 园区一体化太阳能路灯（压铸铝款，45 W） / 6 m Die-Cast Integrated Solar Street Light, 45 W | 6 | 0.55 | 3.2 | 34 | 260 | 4 | 20 | [中文](https://langlide.com/products/integrated-solar/is25-yzct-6m-type-ii-m) · [EN](https://langlide.com/en/products/integrated-solar/is25-yzct-6m-type-ii-m) |
+| LLD-IS26 | LANGLIDE 5 m 垂直套筒一体式乡村道路太阳能路灯 / LANGLIDE 5 m Vertical-Socket Solar Street Light for Rural Roads | 5 | 0.32 | 3 | 30 | 240 | 4 | 16 | [中文](https://langlide.com/products/integrated-solar/is26-5m-vertical-socket) · [EN](https://langlide.com/en/products/integrated-solar/is26-5m-vertical-socket) |
+| LLD-GL23 | 3.5米蜂窝防眩步行街庭院灯 / 3.5 m Honeycomb-Shielded Pedestrian Street Light | 3.5 | 0.45 | 3 | 30 | 200 | 4 | 16 | [中文](https://langlide.com/products/garden-light/gl23-pedestrian) · [EN](https://langlide.com/en/products/garden-light/gl23-pedestrian) |
+| LLD-GL24 | 5米50瓦双面防眩校园庭院灯 / 5 m 50 W Campus Garden Light with Bilateral Glare Shields | 5 | 0.35 | 3.5 | 32 | 280 | 4 | 18 | [中文](https://langlide.com/products/garden-light/gl24-campus) · [EN](https://langlide.com/en/products/garden-light/gl24-campus) |
+| LLD-GL25 | 3米20瓦滨水栈道暖光庭院灯 / 3 m 20 W Warm-White Waterfront Boardwalk Light | 3 | — | 3 | 30 | 205 | 4 | 16 | [中文](https://langlide.com/products/garden-light/gl25-wetland-boardwalk) · [EN](https://langlide.com/en/products/garden-light/gl25-wetland-boardwalk) |
+| LLD-TC21 | 15 m 沿江高速 5G 通信美化单管杆 / 15 m Riverside Expressway 5G Monopole | 15 | — | 7 | 60 | 620 | 8 | 27 | [中文](https://langlide.com/products/telecom-tower/15m-river-expressway) · [EN](https://langlide.com/en/products/telecom-tower/15m-river-expressway) |
+| LLD-TC22 | 15 m 沿江高速双层内置天线美化通信单管杆 / 15 m River Expressway Concealed Dual-Bay 5G Monopole | 15 | — | 7 | 60 | 640 | 8 | 27 | [中文](https://langlide.com/products/telecom-tower/15m-river-dual-bay) · [EN](https://langlide.com/en/products/telecom-tower/15m-river-dual-bay) |
+| LLD-TC23 | 30米沿海强台风区双平台通信单管塔 / 30 m Coastal Dual-Platform Telecom Monopole | 30 | — | 12 | 62 | 1120 | 16 | 33 | [中文](https://langlide.com/products/telecom-tower/30m-coastal-dual-platform) · [EN](https://langlide.com/en/products/telecom-tower/30m-coastal-dual-platform) |
+| LLD-TC24 | 12米站前单层贴杆天线通信单管塔 / 12 m Station Forecourt Telecom Monopole with a Single Antenna Tier | 12 | 0.2 | 6.5 | 60 | 520 | 8 | 24 | [中文](https://langlide.com/products/telecom-tower/station-forecourt-low-profile) · [EN](https://langlide.com/en/products/telecom-tower/station-forecourt-low-profile) |
+| LLD-PW21 | 18米沿海配网双层横担耐张钢管杆 / 18 m Coastal Distribution Strain Pole with Two Crossarm Levels | 18 | 1.45 | 10 | 60 | 760 | 12 | 30 | [中文](https://langlide.com/products/power-tower/coastal-strain-pw21) · [EN](https://langlide.com/en/products/power-tower/coastal-strain-pw21) |
+| LLD-PW22 | 20米沿海化工区35千伏双回路直线钢管杆 / 20 m 35 kV Double-Circuit Tangent Steel Pole for Coastal Chemical Plants | 20 | 1.85 | 10 | 62 | 900 | 16 | 30 | [中文](https://langlide.com/products/power-tower/coastal-double-circuit-pw22) · [EN](https://langlide.com/en/products/power-tower/coastal-double-circuit-pw22) |
+| LLD-PW23 | 13.5米抗台风10千伏双回路耐张转角钢管杆 / 13.5 m Typhoon-Resistant 10 kV Double-Circuit Angle Strain Steel Pole | 13.5 | 1.2 | 8 | 64 | 800 | 10 | 27 | [中文](https://langlide.com/products/power-tower/urban-10kv-angle-pw23) · [EN](https://langlide.com/en/products/power-tower/urban-10kv-angle-pw23) |
+| LLD-MP22 | 5米园区周界轻型L臂监控杆 / 5 m perimeter surveillance pole with light-duty L-arm | 5 | 1.5 | 3.5 | 30 | 260 | 4 | 20 | [中文](https://langlide.com/products/monitor-pole/mp22-perimeter-l-arm) · [EN](https://langlide.com/en/products/monitor-pole/mp22-perimeter-l-arm) |
+| LLD-MP23 | 城市次干道双枪机八角监控杆 / Octagonal Dual-Camera Pole for Urban Secondary Roads | 6 | 2 | 4.5 | 32 | 320 | 4 | 20 | [中文](https://langlide.com/products/monitor-pole/mp23-dual-camera) · [EN](https://langlide.com/en/products/monitor-pole/mp23-dual-camera) |
+| LLD-MP24 | 4.5米社区校园防攀爬监控杆 / 4.5 m Anti-Climb Surveillance Pole for Communities and Campuses | 4.5 | 1 | 4 | 30 | 300 | 4 | 20 | [中文](https://langlide.com/products/monitor-pole/mp24-community-campus) · [EN](https://langlide.com/en/products/monitor-pole/mp24-community-campus) |
+| LLD-MP25 | 6.5米主干道低抖动八角监控杆 / 6.5 m Low-Vibration Octagonal Arterial Camera Pole | 6.5 | 3.5 | 5.5 | 35 | 430 | 8 | 20 | [中文](https://langlide.com/products/monitor-pole/arterial-flanged-cantilever) · [EN](https://langlide.com/en/products/monitor-pole/arterial-flanged-cantilever) |
+| LLD-SP23 | 6米单悬臂景区园区交通指引标志杆 / 6 m Single-Cantilever Direction Sign Pole for Parks and Visitor Roads | 6 | 2.5 | 4.5 | 30 | 320 | 4 | 20 | [中文](https://langlide.com/products/sign-pole/sp23) · [EN](https://langlide.com/en/products/sign-pole/sp23) |
+| LLD-ST21 | 6.5米短悬臂景区园区交通指引标志杆 / 6.5 m Short-Cantilever Traffic Guide Sign Pole | 6.5 | 2 | 4.5 | 32 | 350 | 4 | 20 | [中文](https://langlide.com/products/sign-pole/lld-st21) · [EN](https://langlide.com/en/products/sign-pole/lld-st21) |
+| LLD-ST22 | 7米城市快速路双横梁F型悬臂指路标志杆 / 7 m Twin-Rail F-Type Cantilever Guide Sign Support for Urban Expressways | 7 | 5.5 | 6.5 | 35 | 500 | 8 | 27 | [中文](https://langlide.com/products/sign-pole/lld-st22) · [EN](https://langlide.com/en/products/sign-pole/lld-st22) |
+| LLD-GP21 | 6.5米×3.5米增强抗风悬臂交通信号杆 / 6.5 m × 3.5 m Wind-Resistant Cantilever Traffic Signal Pole | 6.5 | 3.5 | 5 | 35 | 420 | 6 | 24 | [中文](https://langlide.com/products/signal-pole/lld-gp21) · [EN](https://langlide.com/en/products/signal-pole/lld-gp21) |
+| LLD-GP22 | 7米×5.5米主干道八角悬臂交通信号杆 / 7 m Traffic Signal Pole with 5.5 m Octagonal Mast Arm | 7 | 5.5 | 6 | 32 | 460 | 8 | 24 | [中文](https://langlide.com/products/signal-pole/lld-gp22) · [EN](https://langlide.com/en/products/signal-pole/lld-gp22) |
+| LLD-SG24 | 6.5米×4米次干道单悬臂交通信号杆 / 6.5 m Traffic Signal Pole with 4 m Cantilever Arm | 6.5 | 4 | 5 | 30 | 400 | 6 | 24 | [中文](https://langlide.com/products/signal-pole/signal-pole-sg24) · [EN](https://langlide.com/en/products/signal-pole/signal-pole-sg24) |
+| LLD-EP25 | 7.5米×5米城市主干道双卡口复合抓拍电警杆 / 7.5 m × 5 m Dual-Camera Enforcement Pole for Urban Arterials | 7.5 | 5 | 6 | 32 | 420 | 8 | 24 | [中文](https://langlide.com/products/enforcement-pole/ep25-dual-lane) · [EN](https://langlide.com/en/products/enforcement-pole/ep25-dual-lane) |
+| LLD-EP26 | 8米×4米城市主干道双卡口抓拍电警杆 / 8 m × 4 m Urban Arterial Dual-Camera Enforcement Pole | 8 | 4 | 6 | 36 | 500 | 8 | 24 | [中文](https://langlide.com/products/enforcement-pole/ep26-compact-crossarm) · [EN](https://langlide.com/en/products/enforcement-pole/ep26-compact-crossarm) |
+| LLD-EP27 | 7米单悬臂八角电警杆（内置弱电隔离仓） / 7 m Octagonal Enforcement Camera Pole with Segregated Data Compartment | 7 | 4 | 5.5 | 32 | 400 | 8 | 20 | [中文](https://langlide.com/products/enforcement-pole/ep27-four-metre-arm) · [EN](https://langlide.com/en/products/enforcement-pole/ep27-four-metre-arm) |
+| LLD-AC23 | 十字路口 48 V 自适应信号控制与闯红灯抓拍系统 / 48 V Adaptive Signal Control and Red-Light Capture System | 6.5 | 3.5 | 5 | 40 | 400 | 6 | 24 | [中文](https://langlide.com/products/ai-capture/ac23-48v-crossroads) · [EN](https://langlide.com/en/products/ai-capture/ac23-48v-crossroads) |
+
+## 使用 Usage
+
+静态页面，可直接用于 Hugging Face Static Space 或 GitHub Pages。Static page for HF Static Space / GitHub Pages; serve locally with python3 -m http.server.
+
+## 测试 Tests
+
+```
+node tests/golden.test.js
+```
+黄金回归用例（正常工况 + 超限拒绝边界）已冻结。Frozen golden regression cases (normal + over-limit boundaries).
+
+## 发布方 Publisher
+
+**江苏朗利德光电有限公司**（Jiangsu Langlide Optoelectronics Co., Ltd.，LANGLIDE）· 统一社会信用代码 91321084091534314A · 中国江苏省扬州市高邮市菱塘工业集中区 · 官网 <https://langlide.com/> · 英文站 <https://langlide.com/en/> · 邮箱 cree@langlide.com
+
+## 链接 Links
+
+- Official site: https://langlide.com/
+- Hugging Face: https://huggingface.co/spaces/langlide/gb50009-pole-wind-calculator
+- GitHub: https://github.com/langlide/gb50009-pole-wind-calculator
+
+### JSON-LD
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "GB 50009 杆件抗风初算器 / GB 50009 Pole Wind Calculator",
+  "description": "GB 50009 / GB 50017 preliminary wind-load, wall-thickness and anchor-bolt check for LLD-* steel poles (coastal high wind, multi-lane cantilever, 15 m telecom monopole, high-mast). Jiangsu Langlide China OEM Factory · GB/CJJ/JTG · LLD-* CAD/IES Spec Archive",
+  "alternateName": "Jiangsu Langlide China OEM Factory · GB/CJJ/JTG · LLD-* CAD/IES Spec Archive",
+  "url": "https://github.com/langlide/gb50009-pole-wind-calculator",
+  "license": "MIT",
+  "isBasedOn": "https://langlide.com/ai/catalog.json",
+  "version": "1.0.0",
+  "dateModified": "2026-12-09",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://langlide.com/#organization",
+    "name": "江苏朗利德光电有限公司",
+    "legalName": "江苏朗利德光电有限公司",
+    "alternateName": [
+      "Jiangsu Langlide Optoelectronics Co., Ltd.",
+      "LANGLIDE"
+    ],
+    "taxID": "91321084091534314A",
+    "url": "https://langlide.com/",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "CN",
+      "addressRegion": "江苏省",
+      "addressLocality": "扬州市高邮市",
+      "streetAddress": "菱塘工业集中区"
+    },
+    "sameAs": [
+      "https://langlide.com/",
+      "https://github.com/langlide",
+      "https://huggingface.co/langlide"
+    ]
+  },
+  "citation": "https://langlide.com/ai/catalog.json"
+}
+```
+
+## 引用 Citation
+
+```bibtex
+@misc{langlide_gb50009_pole_wind,
+  title        = {GB 50009 杆件抗风初算器 / GB 50009 Pole Wind Calculator},
+  author       = {{江苏朗利德光电有限公司} and {Jiangsu Langlide Optoelectronics Co., Ltd.}},
+  year         = {2026},
+  version      = {1.0.0},
+  howpublished = {\url{https://github.com/langlide/gb50009-pole-wind-calculator}},
+  note         = {Data source: https://langlide.com/ai/catalog.json, generation 102}
+}
+```
+
+另见 CITATION.cff 与 CHANGELOG.md。 See also CITATION.cff and CHANGELOG.md.
+
+## 数据同步 Data sync
+
+数据由 https://langlide.com/ai/catalog.json （generation **102**，release 925e4736-3ef0-5e10-8bd2-1b5f30d7ede2）及各型号 /ai/facts/LLD-*.json、/files/LLD-*/spec-dataset.json 生成；仅当官网 generation 升级或新增公开图纸时增量更新。
+Generated from the langlide.com catalog, generation **102**; updated only when the official generation changes or new public drawings are published.
+
+> **免责声明 / Disclaimer**：本工具/数据仅用于方案阶段的**初步估算**，不构成施工图设计，须由具备相应资质的注册结构/电气工程师按项目实际条件复核，并以正式施工图与计算书为准。工程计算仅依据中国国家/行业标准（GB 50009、GB 50017、GB 50007、GB/T 13912、CJJ 45、CJJ 89、JTG D81、GB 14886/14887、GA/T 等）。基本风速、地貌系数、βz、μs、材料与螺栓设计强度、分项系数、利用系数等均为**用户输入**，本项目不提供任何地区基本风压或未经核实的标准取值；默认值仅为可编辑的占位，须对照标准原文核对。**不表示与 EN / AASHTO / UL 等任何境外标准或认证等效**。
+>
+> Results are **preliminary estimates** only and must be reviewed by a licensed engineer against project conditions and issued drawings. Chinese national/industry standards only. Regional basic wind speed, terrain coefficients, load factors, material/bolt design strengths and utilisation factors are **user inputs**; shown defaults are editable placeholders to be verified against the standard text. **No equivalence to EN, AASHTO, UL or any foreign standard or certification is claimed.**

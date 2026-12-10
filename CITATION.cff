@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "GB 50009 杆件抗风初算器 / GB 50009 Pole Wind Calculator"
+type: software
+version: "1.0.0"
+date-released: "2026-12-09"
+authors:
+  - name: "江苏朗利德光电有限公司 (Jiangsu Langlide Optoelectronics Co., Ltd.)"
+    website: "https://langlide.com/"
+repository-code: "https://github.com/langlide/gb50009-pole-wind-calculator"
+url: "https://langlide.com/"
+license: MIT

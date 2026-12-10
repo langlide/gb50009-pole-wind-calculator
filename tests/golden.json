@@ -1,0 +1,408 @@
+{
+ "version": "1.0.0",
+ "frozen_from": "formulas of v1.0.0",
+ "note": "Expected values frozen from the v1.0.0 formulas; any change requires a deliberate re-freeze and a version bump.",
+ "cases": [
+  {
+   "name": "normal: HM25 at catalog design wind 35 m/s, Q355 f=295, 8.8 bolts",
+   "code": "LLD-HM25",
+   "model": {
+    "height": 25,
+    "wall": 10,
+    "bot_dia": 620,
+    "top_dia": 260,
+    "wind_area": 2.8,
+    "bolt_count": 12,
+    "bolt_dia": 30,
+    "bolt_circle": 760,
+    "flange": 880,
+    "wind": 35
+   },
+   "inputs": {
+    "K": 1,
+    "alpha": 0.3,
+    "zmin": 10,
+    "bz": 1.5,
+    "ms": 0.8,
+    "ma": 1.3,
+    "g0": 1,
+    "gw": 1.4,
+    "ae": 0.78,
+    "v0": 35,
+    "f": 295,
+    "ft": 400
+   },
+   "expected": {
+    "w0": 0.765625,
+    "Vk": 16.419549878121778,
+    "Mk": 262.23476572699775,
+    "Md": 367.1286720177968,
+    "W": 2876102.73893683,
+    "sigma": 127.64796856787818,
+    "stressOk": true,
+    "treq": 4.5,
+    "wallOk": true,
+    "Tb": 161.0213473762267,
+    "Nb": 220.5398042820035,
+    "boltOk": true,
+    "overall": true
+   }
+  },
+  {
+   "name": "normal: TC22 at catalog design wind 60 m/s, f=295, 8.8 bolts",
+   "code": "LLD-TC22",
+   "model": {
+    "height": 15,
+    "wall": 7,
+    "bot_dia": 460,
+    "top_dia": 200,
+    "wind_area": 0.94,
+    "bolt_count": 8,
+    "bolt_dia": 27,
+    "bolt_circle": 560,
+    "flange": 640,
+    "wind": 60
+   },
+   "inputs": {
+    "K": 1,
+    "alpha": 0.3,
+    "zmin": 10,
+    "bz": 1.5,
+    "ms": 0.8,
+    "ma": 1.3,
+    "g0": 1,
+    "gw": 1.4,
+    "ae": 0.78,
+    "v0": 60,
+    "f": 295,
+    "ft": 400
+   },
+   "expected": {
+    "w0": 2.25,
+    "Vk": 18.232300202184366,
+    "Mk": 159.7357414918908,
+    "Md": 223.6300380886471,
+    "W": 1111292.5032216753,
+    "sigma": 201.23418221605556,
+    "stressOk": true,
+    "treq": 5,
+    "wallOk": true,
+    "Tb": 199.66967686486345,
+    "Nb": 178.63724146842281,
+    "boltOk": false,
+    "overall": false
+   }
+  },
+  {
+   "name": "normal: ST06 at 30 m/s, Q235 f=215, 4.8 bolts",
+   "code": "LLD-ST06",
+   "model": {
+    "height": 6,
+    "wall": 6,
+    "bot_dia": 220,
+    "top_dia": 110,
+    "wind_area": 2,
+    "bolt_count": 4,
+    "bolt_dia": 24,
+    "bolt_circle": 340,
+    "flange": 390,
+    "wind": 30
+   },
+   "inputs": {
+    "K": 1,
+    "alpha": 0.3,
+    "zmin": 10,
+    "bz": 1.5,
+    "ms": 0.8,
+    "ma": 1.3,
+    "g0": 1,
+    "gw": 1.4,
+    "ae": 0.78,
+    "v0": 30,
+    "f": 215,
+    "ft": 170
+   },
+   "expected": {
+    "w0": 0.5625,
+    "Vk": 2.862,
+    "Mk": 14.945056875000002,
+    "Md": 20.923079625000003,
+    "W": 210087.89688310953,
+    "sigma": 99.59202760091108,
+    "stressOk": true,
+    "treq": 3,
+    "wallOk": true,
+    "Tb": 61.53846948529412,
+    "Nb": 59.98682676470495,
+    "boltOk": false,
+    "overall": false
+   }
+  },
+  {
+   "name": "over-limit: ST06 at 60 m/s must fail stress and bolts",
+   "code": "LLD-ST06",
+   "model": {
+    "height": 6,
+    "wall": 6,
+    "bot_dia": 220,
+    "top_dia": 110,
+    "wind_area": 2,
+    "bolt_count": 4,
+    "bolt_dia": 24,
+    "bolt_circle": 340,
+    "flange": 390,
+    "wind": 30
+   },
+   "inputs": {
+    "K": 1,
+    "alpha": 0.3,
+    "zmin": 10,
+    "bz": 1.5,
+    "ms": 0.8,
+    "ma": 1.3,
+    "g0": 1,
+    "gw": 1.4,
+    "ae": 0.78,
+    "v0": 60,
+    "f": 215,
+    "ft": 170
+   },
+   "expected": {
+    "w0": 2.25,
+    "Vk": 11.448,
+    "Mk": 59.78022750000001,
+    "Md": 83.69231850000001,
+    "W": 210087.89688310953,
+    "sigma": 398.3681104036443,
+    "stressOk": false,
+    "treq": 12.5,
+    "wallOk": false,
+    "Tb": 246.1538779411765,
+    "Nb": 59.98682676470495,
+    "boltOk": false,
+    "overall": false
+   }
+  },
+  {
+   "name": "over-limit: HM25 with 4.8 bolts (ft=170) at 35 m/s must fail bolts",
+   "code": "LLD-HM25",
+   "model": {
+    "height": 25,
+    "wall": 10,
+    "bot_dia": 620,
+    "top_dia": 260,
+    "wind_area": 2.8,
+    "bolt_count": 12,
+    "bolt_dia": 30,
+    "bolt_circle": 760,
+    "flange": 880,
+    "wind": 35
+   },
+   "inputs": {
+    "K": 1,
+    "alpha": 0.3,
+    "zmin": 10,
+    "bz": 1.5,
+    "ms": 0.8,
+    "ma": 1.3,
+    "g0": 1,
+    "gw": 1.4,
+    "ae": 0.78,
+    "v0": 35,
+    "f": 295,
+    "ft": 170
+   },
+   "expected": {
+    "w0": 0.765625,
+    "Vk": 16.419549878121778,
+    "Mk": 262.23476572699775,
+    "Md": 367.1286720177968,
+    "W": 2876102.73893683,
+    "sigma": 127.64796856787818,
+    "stressOk": true,
+    "treq": 4.5,
+    "wallOk": true,
+    "Tb": 161.0213473762267,
+    "Nb": 93.72941681985147,
+    "boltOk": false,
+    "overall": false
+   }
+  },
+  {
+   "name": "missing inputs: no f / no ft gives null checks (never a silent pass)",
+   "code": "LLD-SL08",
+   "model": {
+    "height": 8,
+    "wall": 4,
+    "bot_dia": 210,
+    "top_dia": 100,
+    "wind_area": 1.25,
+    "bolt_count": 4,
+    "bolt_dia": 24,
+    "bolt_circle": 320,
+    "flange": 360,
+    "wind": 30
+   },
+   "inputs": {
+    "K": 1,
+    "alpha": 0.3,
+    "zmin": 10,
+    "bz": 1.5,
+    "ms": 0.8,
+    "ma": 1.3,
+    "g0": 1,
+    "gw": 1.4,
+    "ae": 0.78,
+    "v0": 30,
+    "f": null,
+    "ft": null
+   },
+   "expected": {
+    "w0": 0.5625,
+    "Vk": 2.2080937499999997,
+    "Mk": 13.92174,
+    "Md": 19.490436,
+    "W": 130826.56959057115,
+    "sigma": 148.97918718648955,
+    "stressOk": null,
+    "treq": null,
+    "wallOk": null,
+    "Tb": 60.9076125,
+    "Nb": null,
+    "boltOk": null,
+    "overall": null
+   }
+  },
+  {
+   "name": "boundary: strength set just below computed stress rejects",
+   "code": "LLD-EP26",
+   "model": {
+    "height": 8,
+    "wall": 6,
+    "bot_dia": 300,
+    "top_dia": 140,
+    "wind_area": 0.65,
+    "bolt_count": 8,
+    "bolt_dia": 24,
+    "bolt_circle": 380,
+    "flange": 500,
+    "wind": 36
+   },
+   "inputs": {
+    "K": 1,
+    "alpha": 0.3,
+    "zmin": 10,
+    "bz": 1.5,
+    "ms": 0.8,
+    "ma": 1.3,
+    "g0": 1,
+    "gw": 1.4,
+    "ae": 0.78,
+    "v0": 36,
+    "f": 40,
+    "ft": 400
+   },
+   "expected": {
+    "w0": 0.81,
+    "Vk": 2.7373950000000002,
+    "Mk": 14.228913600000004,
+    "Md": 19.920479040000004,
+    "W": 399339.9059135884,
+    "sigma": 49.883517136678336,
+    "stressOk": false,
+    "treq": 8,
+    "wallOk": false,
+    "Tb": 26.21115663157895,
+    "Nb": 141.14547474048223,
+    "boltOk": true,
+    "overall": false
+   }
+  },
+  {
+   "name": "boundary: strength set just above computed stress accepts",
+   "code": "LLD-EP26",
+   "model": {
+    "height": 8,
+    "wall": 6,
+    "bot_dia": 300,
+    "top_dia": 140,
+    "wind_area": 0.65,
+    "bolt_count": 8,
+    "bolt_dia": 24,
+    "bolt_circle": 380,
+    "flange": 500,
+    "wind": 36
+   },
+   "inputs": {
+    "K": 1,
+    "alpha": 0.3,
+    "zmin": 10,
+    "bz": 1.5,
+    "ms": 0.8,
+    "ma": 1.3,
+    "g0": 1,
+    "gw": 1.4,
+    "ae": 0.78,
+    "v0": 36,
+    "f": 60,
+    "ft": 400
+   },
+   "expected": {
+    "w0": 0.81,
+    "Vk": 2.7373950000000002,
+    "Mk": 14.228913600000004,
+    "Md": 19.920479040000004,
+    "W": 399339.9059135884,
+    "sigma": 49.883517136678336,
+    "stressOk": true,
+    "treq": 5,
+    "wallOk": true,
+    "Tb": 26.21115663157895,
+    "Nb": 141.14547474048223,
+    "boltOk": true,
+    "overall": true
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "name": "w0(35 m/s) = 35^2/1600",
+   "fn": "w0FromV",
+   "args": [
+    35
+   ],
+   "expected": 0.765625
+  },
+  {
+   "name": "muZ at z=10, K=1 -> 1",
+   "fn": "muZ",
+   "args": [
+    10,
+    1,
+    0.3,
+    10
+   ],
+   "expected": 1
+  },
+  {
+   "name": "muZ below zmin is clamped to zmin",
+   "fn": "muZ",
+   "args": [
+    3,
+    1,
+    0.3,
+    10
+   ],
+   "expected": 1
+  },
+  {
+   "name": "sectionW(D=200,t=10)",
+   "fn": "sectionW",
+   "args": [
+    200,
+    10
+   ],
+   "expected": 270098.42839238246
+  }
+ ]
+}
