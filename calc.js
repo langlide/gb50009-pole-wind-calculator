@@ -1,7 +1,7 @@
 /* LANGLIDE GB 50009 pole wind calculator - pure calculation core (browser + node). Preliminary estimate only. */
 (function (root) {
   'use strict';
-  var VERSION = '1.1.1';
+  var VERSION = '1.1.2';
   // GB 50009-2012 appendix E: w0 = v0^2 / 1600 (kN/m2, v0 in m/s)
   function w0FromV(v) { return v * v / 1600; }
   // height coefficient mu_z = K * (max(z, zmin) / 10)^alpha ; K, alpha, zmin are USER INPUTS (terrain category parameters)
