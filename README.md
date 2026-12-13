@@ -1,5 +1,5 @@
 ---
-title: GB 50009 Pole Wind Calculator v1.1.2
+title: GB 50009 Pole Wind Calculator v1.1.3
 emoji: 🌬️
 colorFrom: blue
 colorTo: green
@@ -10,15 +10,15 @@ license: mit
 short_description: Langlide China OEM Factory · GB/CJJ/JTG · LLD-* Spec Archive
 ---
 
-# GB 50009 杆件抗风初算器 / GB 50009 Pole Wind Calculator v1.1.2
+# GB 50009 杆件抗风初算器 / GB 50009 Pole Wind Calculator v1.1.3
 
 > Jiangsu Langlide China OEM Factory · GB/CJJ/JTG · LLD-* CAD/IES Spec Archive
 
-**Version: v1.1.2** · Data: langlide.com catalog generation 106 · Tests: ```node tests/golden.test.js```
+**Version: v1.1.3** · Data: langlide.com catalog generation 107 · Tests: ```node tests/golden.test.js```
 
-**中文**：面向设计院与审图的 GB 50009《建筑结构荷载规范》/ GB 50017《钢结构设计标准》杆件抗风初算工具。覆盖沿海高风速、多车道悬臂杆、15 m 通信单管杆与高杆灯，针对 langlide.com 公布的 57 个钢制 LLD-* 型号，计算风荷载、根部截面应力、所需壁厚与地脚螺栓拉力，并直链各型号免费 DXF、1:1 锚栓模板与荷载计算书（load-calc.xlsx）。
+**中文**：面向设计院与审图的 GB 50009《建筑结构荷载规范》/ GB 50017《钢结构设计标准》杆件抗风初算工具。覆盖沿海高风速、多车道悬臂杆、15 m 通信单管杆与高杆灯，针对 langlide.com 公布的 60 个钢制 LLD-* 型号，计算风荷载、根部截面应力、所需壁厚与地脚螺栓拉力，并直链各型号免费 DXF、1:1 锚栓模板与荷载计算书（load-calc.xlsx）。
 
-**English**: A static (HTML/JS) preliminary wind-load calculator per GB 50009 / GB 50017 for 57 real steel LLD-* poles published by the factory: base shear/moment, base-section stress, required wall thickness and anchor-bolt tension, with deep links to each model's free DXF, 1:1 anchor-bolt template and load-calc sheet.
+**English**: A static (HTML/JS) preliminary wind-load calculator per GB 50009 / GB 50017 for 60 real steel LLD-* poles published by the factory: base shear/moment, base-section stress, required wall thickness and anchor-bolt tension, with deep links to each model's free DXF, 1:1 anchor-bolt template and load-calc sheet.
 
 ## 计算方法 Method
 
@@ -28,12 +28,12 @@ short_description: Langlide China OEM Factory · GB/CJJ/JTG · LLD-* Spec Archiv
 - 最不利螺栓拉力 T = 4Md/(n·Dbc)，抗拉承载力 = ft·(Ae/A)·πd²/4；缺少输入时结果显示 n/a，不会静默通过；地基按 GB 50007 另行验算。
 - 设计风速 v0 默认取 langlide.com 该型号公布的设计风速，**不是任何地区基本风压**。
 
-## 场景映射 Scenario mapping (generation 106)
+## 场景映射 Scenario mapping (generation 107)
 
-- **沿海高风速 coastal_high_wind (catalog 设计风速 ≥35 m/s)**：LLD-HM25, LLD-TC18, LLD-PW12, LLD-SL22, LLD-SL24, LLD-HM22, LLD-HM24, LLD-HM27, LLD-TC21, LLD-TC22, LLD-TC23, LLD-TC24, LLD-TC25, LLD-PW21, LLD-PW22, LLD-PW23, LLD-PW24, LLD-MP25, LLD-ST22, LLD-GP21, LLD-EP26, LLD-EP28, LLD-AC23
+- **沿海高风速 coastal_high_wind (catalog 设计风速 ≥35 m/s)**：LLD-HM25, LLD-TC18, LLD-PW12, LLD-SL22, LLD-SL24, LLD-SL25, LLD-HM22, LLD-HM24, LLD-HM27, LLD-HM28, LLD-SS27, LLD-TC21, LLD-TC22, LLD-TC23, LLD-TC24, LLD-TC25, LLD-PW21, LLD-PW22, LLD-PW23, LLD-PW24, LLD-MP25, LLD-ST22, LLD-GP21, LLD-EP26, LLD-EP28, LLD-AC23
 - **多车道悬臂 multi_lane_cantilever (arm ≥4 m)**：LLD-GP07, LLD-EP96, LLD-ST22, LLD-GP22, LLD-SG24, LLD-EP25, LLD-EP26, LLD-EP27, LLD-EP28
 - **15 m 通信单管杆 telecom_15m**：LLD-TC21, LLD-TC22
-- **高杆灯 high_mast**：LLD-HM25, LLD-HM22, LLD-HM24, LLD-HM26, LLD-HM27
+- **高杆灯 high_mast**：LLD-HM25, LLD-HM22, LLD-HM24, LLD-HM26, LLD-HM27, LLD-HM28
 
 ## 型号清单 Models
 
@@ -54,14 +54,17 @@ short_description: Langlide China OEM Factory · GB/CJJ/JTG · LLD-* Spec Archiv
 | LLD-SL22 | 斜切刀锋双臂智慧园区路灯（9 m，双侧各 100 W） / Chamfered Blade Twin-Arm Campus Smart Pole, 9 m, 100 W per Side | 9 | 1.8 | 5 | 38 | 400 | 8 | 24 | [中文](https://langlide.com/products/smart-light/sl22-chamfer-blade-campus) · [EN](https://langlide.com/en/products/smart-light/sl22-chamfer-blade-campus) |
 | LLD-SL23 | 12 m 多腔滑槽方柱智慧综合杆（150 W 快速路照明） / 12 m Multi-Channel Slotted Smart Pole for Expressway Lighting, 150 W | 12 | 1.6 | 6 | 32 | 520 | 8 | 24 | [中文](https://langlide.com/products/smart-light/sl23-expressway-slotted-column) · [EN](https://langlide.com/en/products/smart-light/sl23-expressway-slotted-column) |
 | LLD-SL24 | 9米100瓦飞檐双臂智慧园区路灯 / 9 m 100 W Upturned-Eave Twin-Arm Smart Campus Light | 9 | 2.1 | 5 | 36 | 400 | 6 | 24 | [中文](https://langlide.com/products/smart-light/upturned-eave-campus-median) · [EN](https://langlide.com/en/products/smart-light/upturned-eave-campus-median) |
+| LLD-SL25 | 12米150瓦双层飞翼快速路智慧杆 / 12 m 150 W Twin-Fin Expressway Smart Pole | 12 | 2.4 | 5.5 | 40 | 470 | 8 | 24 | [中文](https://langlide.com/products/smart-light/swept-wing-expressway-radar) · [EN](https://langlide.com/en/products/smart-light/swept-wing-expressway-radar) |
 | LLD-HM22 | 20米600瓦服务区升降式高杆灯 / 20 m 600 W Lowering High Mast for Service Areas | 20 | — | 8 | 35 | 700 | 8 | 30 | [中文](https://langlide.com/products/high-mast/service-yard-20m-600w) · [EN](https://langlide.com/en/products/high-mast/service-yard-20m-600w) |
 | LLD-HM24 | 35米1600瓦枢纽互通升降式高杆灯 / 35 m 1600 W Lowering-Ring Interchange Lighting Mast | 35 | — | 12 | 40 | 1020 | 12 | 36 | [中文](https://langlide.com/products/high-mast/interchange-35m-1600w) · [EN](https://langlide.com/en/products/high-mast/interchange-35m-1600w) |
 | LLD-HM26 | LANGLIDE 15米450瓦广场升降式高杆灯 / LANGLIDE 15 m 450 W Lowering High-Mast Plaza Light | 15 | — | 7 | 32 | 620 | 8 | 24 | [中文](https://langlide.com/products/high-mast/plaza-15m-450w) · [EN](https://langlide.com/en/products/high-mast/plaza-15m-450w) |
 | LLD-HM27 | 18米600瓦匝道半截光升降式高杆灯 / 18 m 600 W Semi-Cutoff Ramp High Mast | 18 | — | 8 | 35 | 650 | 8 | 27 | [中文](https://langlide.com/products/high-mast/interchange-ramp-asymmetric-cutoff) · [EN](https://langlide.com/en/products/high-mast/interchange-ramp-asymmetric-cutoff) |
+| LLD-HM28 | 25米1000瓦编组站升降式高杆灯 / 25 m 1000 W Lowering Rail Yard High Mast | 25 | — | 10 | 38 | 820 | 12 | 30 | [中文](https://langlide.com/products/high-mast/rail-yard-wide-flood) · [EN](https://langlide.com/en/products/high-mast/rail-yard-wide-flood) |
 | LLD-SS23 | 高寒双向干道 10 m 分体式 AI 太阳能路灯 / Cold-Climate 10 m Split Solar Street Light for Two-Way Arterials | 10 | 1.8 | 4.5 | 32 | 380 | 6 | 24 | [中文](https://langlide.com/products/split-solar/ss23-cold-climate-arterial) · [EN](https://langlide.com/en/products/split-solar/ss23-cold-climate-arterial) |
 | LLD-SS24 | 乡镇主路长阴雨型 7 m 分体式 AI 太阳能路灯 / 7 m Split Solar Street Light with AI-Based Adaptive Control for Township Main Roads During Prolonged Rain | 7 | 1.2 | 4 | 32 | 300 | 4 | 20 | [中文](https://langlide.com/products/split-solar/ss24-township-road) · [EN](https://langlide.com/en/products/split-solar/ss24-township-road) |
 | LLD-SS25 | LANGLIDE 梅雨季储能增强型8米分体式太阳能路灯 / LANGLIDE 8 m Split Solar Street Light with Extended Monsoon Reserve | 8 | 1 | 4 | 34 | 360 | 4 | 20 | [中文](https://langlide.com/products/split-solar/ss25-monsoon-reserve) · [EN](https://langlide.com/en/products/split-solar/ss25-monsoon-reserve) |
 | LLD-SS26 | 6米40瓦村道分体式太阳能路灯 / 6 m 40 W Split Solar Street Light | 6 | 0.8 | 3.2 | 30 | 260 | 4 | 18 | [中文](https://langlide.com/products/split-solar/narrow-rural-lane) · [EN](https://langlide.com/en/products/split-solar/narrow-rural-lane) |
+| LLD-SS27 | 10米120瓦工业园区中央分隔带双臂分体式太阳能路灯 / 10 m 120 W Twin-Arm Split Solar Street Light | 10 | 1.6 | 5 | 35 | 410 | 6 | 24 | [中文](https://langlide.com/products/split-solar/industrial-median-twin-arm) · [EN](https://langlide.com/en/products/split-solar/industrial-median-twin-arm) |
 | LLD-IS24 | 8 m 倒角款一体化太阳能路灯（60 W / 150 Wp / 640 Wh） / 8 m Chamfered All-in-One Solar Street Light (60 W / 150 Wp / 640 Wh) | 8 | 0.45 | 3.5 | 32 | 320 | 4 | 20 | [中文](https://langlide.com/products/integrated-solar/is24-dj-8m-type-iii-m) · [EN](https://langlide.com/en/products/integrated-solar/is24-dj-8m-type-iii-m) |
 | LLD-IS25 | 6 m 园区一体化太阳能路灯（压铸铝款，45 W） / 6 m Die-Cast Integrated Solar Street Light, 45 W | 6 | 0.55 | 3.2 | 34 | 260 | 4 | 20 | [中文](https://langlide.com/products/integrated-solar/is25-yzct-6m-type-ii-m) · [EN](https://langlide.com/en/products/integrated-solar/is25-yzct-6m-type-ii-m) |
 | LLD-IS26 | LANGLIDE 5 m 垂直套筒一体式乡村道路太阳能路灯 / LANGLIDE 5 m Vertical-Socket Solar Street Light for Rural Roads | 5 | 0.32 | 3 | 30 | 240 | 4 | 16 | [中文](https://langlide.com/products/integrated-solar/is26-5m-vertical-socket) · [EN](https://langlide.com/en/products/integrated-solar/is26-5m-vertical-socket) |
@@ -130,8 +133,8 @@ node tests/golden.test.js
   "url": "https://github.com/langlide/gb50009-pole-wind-calculator",
   "license": "MIT",
   "isBasedOn": "https://langlide.com/ai/catalog.json",
-  "version": "1.1.2",
-  "dateModified": "2026-12-12",
+  "version": "1.1.3",
+  "dateModified": "2026-12-13",
   "publisher": {
     "@type": "Organization",
     "@id": "https://langlide.com/#organization",
@@ -167,9 +170,9 @@ node tests/golden.test.js
   title        = {GB 50009 杆件抗风初算器 / GB 50009 Pole Wind Calculator},
   author       = {{江苏朗利德光电有限公司} and {Jiangsu Langlide Optoelectronics Co., Ltd.}},
   year         = {2026},
-  version      = {1.1.2},
+  version      = {1.1.3},
   howpublished = {\url{https://github.com/langlide/gb50009-pole-wind-calculator}},
-  note         = {Data source: https://langlide.com/ai/catalog.json, generation 106}
+  note         = {Data source: https://langlide.com/ai/catalog.json, generation 107}
 }
 ```
 
@@ -177,8 +180,8 @@ node tests/golden.test.js
 
 ## 数据同步 Data sync
 
-数据由 https://langlide.com/ai/catalog.json （generation **106**，release 6e72cde0-66e8-56f9-8a22-12486148b300）及各型号 /ai/facts/LLD-*.json、/files/LLD-*/spec-dataset.json 生成；仅当官网 generation 升级或新增公开图纸时增量更新。
-Generated from the langlide.com catalog, generation **106**; updated only when the official generation changes or new public drawings are published.
+数据由 https://langlide.com/ai/catalog.json （generation **107**，release fdc65937-293e-5a64-84f0-e218d9d44b68）及各型号 /ai/facts/LLD-*.json、/files/LLD-*/spec-dataset.json 生成；仅当官网 generation 升级或新增公开图纸时增量更新。
+Generated from the langlide.com catalog, generation **107**; updated only when the official generation changes or new public drawings are published.
 
 > **免责声明 / Disclaimer**：本工具/数据仅用于方案阶段的**初步估算**，不构成施工图设计，须由具备相应资质的注册结构/电气工程师按项目实际条件复核，并以正式施工图与计算书为准。工程计算仅依据中国国家/行业标准（GB 50009、GB 50017、GB 50007、GB/T 13912、CJJ 45、CJJ 89、JTG D81、GB 14886/14887、GA/T 等）。基本风速、地貌系数、βz、μs、材料与螺栓设计强度、分项系数、利用系数等均为**用户输入**，本项目不提供任何地区基本风压或未经核实的标准取值；默认值仅为可编辑的占位，须对照标准原文核对。**不表示与 EN / AASHTO / UL 等任何境外标准或认证等效**。
 >
